@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Jones — Independent Audio Plugin Maker</title>
+  <meta name="description" content="Free and affordable Windows audio plugins and tools by John Jones: Raveunit, Sample Matcher, Electronium, and Chordline." />
+  <style>
+    :root {
+      --bg: #0f0e0c;
+      --surface: #1a1816;
+      --border: #2a2724;
+      --text: #f5f3f0;
+      --muted: #a8a29e;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 2.5rem; margin: 0 0 0.5rem; font-weight: 700; }
+    .tagline { color: var(--muted); font-size: 1.15rem; max-width: 40rem; margin: 0 auto; }
+    main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    h2 { margin-top: 0; font-size: 1.6rem; }
+    h3 { margin: 1.25rem 0 0.5rem; font-size: 1.1rem; color: var(--accent); }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    .download {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--accent);
+      color: #111;
+      padding: 0.6rem 1.25rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .download:hover { background: var(--accent-hover); }
+    .note { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      header { padding: 3rem 1rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>John Jones</h1>
+    <p class="tagline">Independent audio plugin maker. Free software and affordable tools for making music on Windows.</p>
+  </header>
+
+  <main>
+    <section id="raveunit">
+      <h2>Raveunit</h2>
+      <p>A VST3 plugin (and standalone app) for dance music. It writes the musical parts of a track for you: drums, bass, chords, lead, effects and a step sequencer.</p>
+      <h3>How it works</h3>
+      <p>Pick a genre (Tech House, Jungle Techno, Drum and Bass, plus a "Decades" set like Grunge Rock and New Jack Swing) and press GENERATE. It writes a full pattern with matching chords, bass and drums. Press it again for new ideas.</p>
+      <h3>Key features</h3>
+      <ul>
+        <li><strong>Piano roll:</strong> the most important feature. Every part can be edited, and each section can be built from preset MIDI phrases.</li>
+        <li><strong>Control:</strong> lock any lane so GENERATE only changes the others, lock the chord progression, lock a sound, or change the key and everything moves with it.</li>
+        <li><strong>Play it live:</strong> plug in a MIDI keyboard to play and record. Notes snap to the scale, and one-finger chords make full chords from one key.</li>
+        <li><strong>Use your own synths:</strong> load third-party VST3 synths onto lanes, with built-in EQ presets (Bass, Chords, Lead) so parts don't clash.</li>
+        <li><strong>MIDI out:</strong> drag or export the MIDI into any DAW, or drive other synths, with each part on its own channel.</li>
+        <li><strong>Bonus:</strong> a free Surge XT preset pack made for each RAVEUNIT genre. Surge XT is a free download, linked rather than bundled.</li>
+      </ul>
+      <p>Price: about $12, with a free version planned that does everything except export MIDI.</p>
+      <a href="#" class="download">Download Raveunit (coming soon)</a>
+      <p class="note">Windows VST3 + standalone. Installer will be uploaded here.</p>
+    </section>
+
+    <section id="sample-matcher">
+      <h2>Sample Matcher</h2>
+      <p>A standalone Windows app that finds samples in your own library that go together, then lets you build loops from them on up to 8 lanes, Acid Pro style.</p>
+      <h3>How it works</h3>
+      <p>Scan your sample folders, pick a starting sound, and it suggests samples that fit it by key, tempo and sound. Each lane has a type: Drum, Music, Bass, Vocal, One-shot and so on.</p>
+      <h3>Key features</h3>
+      <ul>
+        <li><strong>Editing:</strong> everything locks to the project tempo and key. Paint clips, copy, paste, reverse, chop to the grid, and pitch each clip on its own. Number-key shortcuts work on whatever is under the mouse.</li>
+        <li><strong>Flip:</strong> slice a loop and rearrange it with reverse, pitch, filter and tape-stop effects. Each lane has an A and a B version, so you can keep the original and a flipped copy. Save a flip as a preset and reuse it on other samples (it comes with 4 presets).</li>
+        <li><strong>Stem splitter:</strong> split any song into vocals, drums, bass and music, and put each part on its own lane.</li>
+        <li><strong>Export:</strong> export each lane or the full mix as WAV files with tempo and key tags. Projects can be saved and reopened.</li>
+        <li>Built-in "How to use" guide.</li>
+      </ul>
+      <p>Size: the app is about 300 MB, and the stem-splitting models download on first use (45 MB standard, about 509 MB for the best vocal model).</p>
+      <a href="#" class="download">Download Sample Matcher (coming soon)</a>
+      <p class="note">Windows standalone. Installer will be uploaded here.</p>
+    </section>
+
+    <section id="electronium">
+      <h2>Electronium</h2>
+      <p>A generative composer, a "music machine" that writes and plays music by itself as it goes. The name and idea come from Raymond Scott's Electronium, a 1950s–60s machine he called an "instantaneous composition" device. Started as a Grok web app, rebuilt as a native Windows program.</p>
+      <h3>What it is</h3>
+      <p>A VST3 plugin and a standalone app. You can load it inside Maschine, or run Electronium.exe on its own. It composes in real time. It writes five parts at once: Melody, Counter-melody, Chords, Bass and Drums. It plays its own instruments. Maschine can't pass MIDI from one plugin to another, so Electronium loads VST3 instruments itself, one per part (for example Surge XT or Vital). If a part has no instrument loaded, it uses a built-in synth.</p>
+      <h3>Main features</h3>
+      <ul>
+        <li><strong>Moods (styles):</strong> 12 built-in moods, plus "Teacher" moods that learned from your MIDI collections: your public-domain Techer folder (Baroque, Classical, Folk, Hymns, Jazz, March, Renaissance, Romantic), The Bill Harper Collection and Funky Fries. Moogsploitation (in the style of Perrey and Kingsley) and Rave (late '90s / early 2000s).</li>
+        <li><strong>Decades:</strong> eight moods from the 1920s to the 1990s, with a Tour button that plays through them in order and shows a card explaining what changed in each decade.</li>
+        <li><strong>Song sections:</strong> Live, Loop-section or Play-song modes, with 11 section types (intro, verse, chorus and so on) and templates that chain sections into whole songs.</li>
+        <li><strong>Harmony Torus:</strong> instead of the mood's usual chord progression, the harmony can wander across a map of related chords, shown on screen. A Wander control sets how far it strays.</li>
+        <li><strong>MIDI drag tiles:</strong> drag any part out as a MIDI file straight into Maschine or another DAW.</li>
+        <li>Other conveniences: a Clear button, and a resizable window (25%–150%).</li>
+      </ul>
+      <a href="#" class="download">Download Electronium (coming soon)</a>
+      <p class="note">Windows VST3 + standalone. Installer will be uploaded here.</p>
+    </section>
+
+    <section id="chordline">
+      <h2>Chordline</h2>
+      <p>A Windows app for building songs from chords, made from the chord finder built on Grok. Version 1.10.</p>
+      <h3>Features</h3>
+      <ul>
+        <li><strong>Finding chords:</strong> it can listen to a song and work out its chords, using the same chord-recognition model the web version had.</li>
+        <li><strong>Sections:</strong> you build a song from parts like Verse and Chorus, each on its own tab, then chain them into a full song.</li>
+        <li><strong>Rhythm:</strong> each section plays its chords as a block, an arpeggio or one of 55 rhythm patterns, from Shuffle and Reggae to Techno and House.</li>
+        <li><strong>Melody & bass page:</strong> you draw notes on a grid. The Fit mode decides which notes you're allowed to draw, such as only chord notes or only notes in the scale, and Free allows any note.</li>
+        <li><strong>Match rhythm:</strong> one button fills in a bass line and melody that suit the section's rhythm, and Undo takes them back.</li>
+        <li><strong>Sounds:</strong> recorded instruments like piano, guitars, strings and several basses, plus the pluck.</li>
+        <li><strong>Downloads:</strong> you can save a section, the whole song or just a rhythm as a MIDI file to drag into your music software.</li>
+      </ul>
+      <a href="#" class="download">Download Chordline (coming soon)</a>
+      <p class="note">Windows app. Installer will be uploaded here.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Independent audio tools by John Jones. All software is for Windows. Download links will be added as the installers are ready.</p>
+  </footer>
+</body>
+</html>
