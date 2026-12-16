@@ -1,0 +1,59 @@
+name: Build Chord Organ and Sample Studio release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to create
+        required: true
+        default: v2026.12.16
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Jonjonz71/chord-organ
+          path: chord-organ
+      - uses: actions/checkout@v4
+        with:
+          repository: Jonjonz71/sample-studio
+          path: sample-studio
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build both apps
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet publish chord-organ\ChordOrgan\ChordOrgan.csproj -c Release -r win-x64 --self-contained true -p:Platform=x64 -o stage\ChordOrgan -nologo
+          if ($LASTEXITCODE -ne 0) { throw 'Chord Organ build failed' }
+          Copy-Item chord-organ\LICENSE, chord-organ\README.md, chord-organ\THIRD_PARTY_NOTICES.txt stage\ChordOrgan -Force
+          Copy-Item chord-organ\DemoSongs stage\ChordOrgan\DemoSongs -Recurse -Force
+          dotnet publish sample-studio\Studio.csproj -c Release -r win-x64 --self-contained true -p:Platform=x64 -o stage\SampleStudio -nologo
+          if ($LASTEXITCODE -ne 0) { throw 'Sample Studio build failed' }
+          Copy-Item sample-studio\LICENSE, sample-studio\README.md, sample-studio\THIRD_PARTY_NOTICES.txt stage\SampleStudio -Force
+          if (!(Test-Path stage\ChordOrgan\ChordOrganSkin.exe)) { throw 'ChordOrganSkin.exe missing' }
+          if (!(Test-Path stage\SampleStudio\SampleStudio.exe)) { throw 'SampleStudio.exe missing' }
+          Push-Location stage
+          7z a -tzip -mx=7 ..\ChordOrgan-Vintage-0.1.0-win-x64.zip ChordOrgan | Out-Null
+          7z a -tzip -mx=7 ..\SampleStudio-0.5.0-win-x64.zip SampleStudio | Out-Null
+          Pop-Location
+          Get-Item *.zip | Format-Table Name, Length
+      - name: Create the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $co = git -C chord-organ rev-parse --short HEAD
+          $ss = git -C sample-studio rev-parse --short HEAD
+          $notes = @"
+          Free downloads for Windows 10/11 (64-bit). Both apps are free and open source under the GPL-3.0 license.
+
+          - **Chord Organ (Vintage) 0.1.0**: ChordOrgan-Vintage-0.1.0-win-x64.zip. Unzip and run ChordOrganSkin.exe. Source: https://github.com/Jonjonz71/chord-organ (commit $co)
+          - **Sample Studio 0.5.0**: SampleStudio-0.5.0-win-x64.zip. Unzip and run SampleStudio.exe. Needs a full FFmpeg build with Rubber Band (for example run winget install Gyan.FFmpeg). Source: https://github.com/Jonjonz71/sample-studio (commit $ss)
+
+          These apps are free. If you paid for them, you were scammed. Official site: https://jonjonz71.github.io/audio-plugins/
+          "@
+          gh release create "${{ inputs.tag }}" ChordOrgan-Vintage-0.1.0-win-x64.zip SampleStudio-0.5.0-win-x64.zip --repo "${{ github.repository }}" --target main --title "Chord Organ and Sample Studio" --notes $notes
