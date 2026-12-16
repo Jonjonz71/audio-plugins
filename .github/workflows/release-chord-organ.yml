@@ -41,7 +41,7 @@ jobs:
           7z a -tzip -mx=7 ..\SampleStudio-0.5.0-win-x64.zip SampleStudio | Out-Null
           Pop-Location
           Get-Item *.zip | Format-Table Name, Length
-      - name: Create the release
+      - name: Create or update the release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -56,4 +56,9 @@ jobs:
 
           These apps are free. If you paid for them, you were scammed. Official site: https://jonjonz71.github.io/audio-plugins/
           "@
-          gh release create "${{ inputs.tag }}" ChordOrgan-Vintage-0.1.0-win-x64.zip SampleStudio-0.5.0-win-x64.zip --repo "${{ github.repository }}" --target main --title "Chord Organ and Sample Studio" --notes $notes
+          gh release view "${{ inputs.tag }}" --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload "${{ inputs.tag }}" ChordOrgan-Vintage-0.1.0-win-x64.zip SampleStudio-0.5.0-win-x64.zip --clobber --repo "${{ github.repository }}"
+          } else {
+            gh release create "${{ inputs.tag }}" ChordOrgan-Vintage-0.1.0-win-x64.zip SampleStudio-0.5.0-win-x64.zip --repo "${{ github.repository }}" --target main --title "Chord Organ and Sample Studio" --notes $notes
+          }
